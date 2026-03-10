@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Online Exam System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background: linear-gradient(135deg, #f6f8fd 0%, #f1f6f9 100%);
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+        }
+        .fade-in { animation: fadeIn 0.4s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .option-label { transition: all 0.2s; cursor: pointer; }
+        .option-label:hover { border-color: #3b82f6; background-color: #eff6ff; }
+        .option-input:checked + span { font-weight: 600; color: #1d4ed8; }
+        .option-input:checked ~ .bg-layer { background-color: #eff6ff; border-color: #3b82f6; }
+    </style>
+</head>
+<body class="min-h-screen text-gray-800 antialiased selection:bg-blue-200 selection:text-blue-900">
+    
+    <!-- Navbar -->
+    <nav class="bg-white/80 backdrop-blur-md shadow-sm sticky top-0 z-50 border-b border-gray-100">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center max-w-5xl">
+            <div class="flex items-center gap-2 text-blue-600 font-bold text-xl tracking-tight">
+                <i class="fa-solid fa-graduation-cap text-2xl"></i>
+                <span>ExamPro</span>
+            </div>
+            <div id="nav-actions" class="text-sm font-medium">
+                <!-- Dynamically injected -->
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Application Container -->
+    <div id="app" class="container mx-auto px-4 py-8 max-w-5xl flex flex-col items-center justify-center min-h-[80vh]">
+        <!-- JavaScript injects content here -->
+    </div>
+
+    <!-- Scripts -->
+    <script src="app.js"></script>
+</body>
+</html>
