@@ -1,0 +1,86 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String   @unique
+  password  String
+  role      Role     @default(STUDENT)
+  createdAt DateTime @default(now())
+  exams     Exam[]   @relation("ExamCreator")
+  attempts  Attempt[]
+}
+
+enum Role {
+  ADMIN
+  EXAMINER
+  STUDENT
+}
+
+model Exam {
+  id            Int        @id @default(autoincrement())
+  title         String
+  description   String?
+  duration      Int        // in minutes
+  passingMarks  Float
+  creatorId     Int
+  creator       User       @relation("ExamCreator", fields: [creatorId], references: [id])
+  questions     Question[]
+  attempts      Attempt[]
+  createdAt     DateTime   @default(now())
+}
+
+model Question {
+  id            Int        @id @default(autoincrement())
+  examId        Int
+  exam          Exam       @relation(fields: [examId], references: [id])
+  text          String
+  type          QuestionType default(MCQ)
+  options       Json       // Store array of options for MCQ {"A": "Yes", "B": "No"}
+  correctAnswer String
+  marks         Float      @default(1.0)
+  answers       Answer[]
+}
+
+enum QuestionType {
+  MCQ
+  TEXT
+  BOOLEAN
+}
+
+model Attempt {
+  id            Int        @id @default(autoincrement())
+  studentId     Int
+  student       User       @relation(fields: [studentId], references: [id])
+  examId        Int
+  exam          Exam       @relation(fields: [examId], references: [id])
+  score         Float?
+  status        AttemptStatus default(ONGOING)
+  startTime     DateTime   @default(now())
+  endTime       DateTime?
+  answers       Answer[]
+}
+
+enum AttemptStatus {
+  ONGOING
+  SUBMITTED
+  GRADED
+}
+
+model Answer {
+  id            Int        @id @default(autoincrement())
+  attemptId     Int
+  attempt       Attempt    @relation(fields: [attemptId], references: [id])
+  questionId    Int
+  question      Question   @relation(fields: [questionId], references: [id])
+  response      String
+  isCorrect     Boolean?
+  marksAwarded  Float?
+}
